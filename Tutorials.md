@@ -3,14 +3,14 @@
 ## 1. Changing MOM's topography .nc file
 To change the bathymetry on the ACCESS-OM2 model, you'll need to change the `topog.nc` input file, which contains the topography (or bathymetry in this case) of the model.
 
-To obtain the original `topog.nc` file, look into the `config.yaml` file of your project. For example,  _the _1 degree model_ file can be found at:
-`/short/public/access-om2/input_236a3011/mom_1deg`
-Similar folders exist for the 0.25 & 0.1 resolutions within the `input_236a3011` folder.
+To obtain the original `topog.nc` file, look into the `config.yaml` file of your project. For example,  the _1 degree model_ file can be found at:
+`/short/public/access-om2/input_236a3011/mom_1deg`.
+Similar folders exist for the _0.25 & 0.1 resolutions_ within the `input_236a3011` folder.
 
 The `topog.nc` file does not contain any **lon-lat coordinates**, only depth data on a 360x300 grid. If you need lon-lat coordinates to know where to change the topography, they can be "imported" from any `ocean_grid.nc` output file. For example, it can be found at:
-`/g/data/hh5/tmp/cosima/access-om2/1deg_jra55_ryf9091_kds50_july_bkd/output001/ocean`
-The .nc file contains the `geolon_t` & `geolat_t` coordinates that can be copied into the `topog.nc` file for accurate topographic changes. Using xArrays on python, for example, you could code something like:
-```{bash}
+`/g/data/hh5/tmp/cosima/access-om2/1deg_jra55_ryf9091_kds50_july_bkd/output001/ocean`.
+The .nc file contains the `geolon_t` & `geolat_t` coordinates that can be copied into the `topog.nc` file for accurate topographic changes. For example, using xArrays on python you could code something like:
+```
 ds_ocean_grid = xr.open_mfdataset('ocean_grid.nc')
 ds_topog = xr.open_dataset('topog.nc')
 
@@ -19,7 +19,7 @@ ds_topog = ds_topog.assign_coords({'geolon_t':ds_ocean_grid.coords['geolon_t'].r
 ds_topog.coords['geolat_t'].values = ds_ocean_grid.coords['geolat_t'].values
 ds_topog.coords['geolon_t'].values = ds_ocean_grid.coords['geolon_t'].values
 ```
-It's worth looking at the OM2 model description paper by [Kiss et al. 2019](https://doi.org/10.5194/gmd-2019-106) for details on the grid (tripolar over 65N, increased resolution to 1/3 degree within 10 degrees of the Equator, and 1 degree Mercator elsewhere).
+It's worth looking at the OM2 model description paper by [Kiss et al. 2019](https://doi.org/10.5194/gmd-2019-106) for details on the grid (tripolar over 65°N, increased resolution to 1/3° within 10 degrees of the Equator, and 1° Mercator elsewhere).
 
 ## 2. Changing the associated land–sea masks
 Since the input `topog.nc` is going to be changed, MOM's & CICE's land-sea masks will also need to be changed to match the new topography, so both models can exchange data over the new sea grids. The **topogtools** script will create the corresponding CICE mask file (`kmt.nc`) and MOM mask file (`ocean_grid.nc`)
