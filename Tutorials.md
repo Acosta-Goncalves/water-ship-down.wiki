@@ -69,7 +69,7 @@ This error signals that the `namcoupler` configuration file has the **incorrect 
 Make a copy in your working directory of the `common_1deg_jra55` folder, which you can find in the same path as the MOM's & CICE's input folders. For example, in: `/short/public/access-om2/input_236a3011/common_1deg_jra55`.
 
 **Include in this folder the patch file**, which can be found in:
-`/short/public/access-om2/input_rc/common_1deg_jra55/JRA55_MOM1_patch.nc`
+`/short/public/aph502/JRA55_MOM1_patch.nc`
 
 Change the _access-om2 input folder_ in your `config.yaml` file to point to your local directory. For example:
 ```
