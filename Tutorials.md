@@ -37,7 +37,7 @@ Note that the above  are the **new mask files** that will be replacing the old v
 `./topog2mask.py input-new-topography-file output-new-cice-mask-file output-new-mom-mask-file`)
 
 ## 3. Place the new .nc files in a local directory
-Make a copy in your working directory of the `cice_1deg` & `mom_1deg` input folders specified in your `config.yaml` file. (For example, they can be located in `/short/public/access-om2/input_236a3011/`).
+Make a copy in your working directory of the `cice_1deg` & `mom_1deg` input folders specified in your `config.yaml` file. For example, they can be located in `/short/public/access-om2/input_236a3011/`.
 Replace the 3 original .nc files (`topog.nc`, `ocean_mask.nc` for MOM, and `kmt.nc` for CICE) with your new versions.
 
 Then, specify in `config.yaml` the location of the new `cice_1deg`& `mom_1deg` folders. For example:
@@ -66,7 +66,7 @@ cice_auscom_360x3  000000000040C729  Unknown               Unknown  Un
 ```
 This error signals that the `namcoupler` configuration file has the **incorrect remapping weight file**, masking the new sea. You'll need to include a new `patch.nc` file that has already unmasked all land.
 
-Make a copy in your working directory of the `common_1deg_jra55` folder, which you can find in the same path as the MOM's & CICE's input folders. (For example, in: `/short/public/access-om2/input_236a3011/common_1deg_jra55`).
+Make a copy in your working directory of the `common_1deg_jra55` folder, which you can find in the same path as the MOM's & CICE's input folders. For example, in: `/short/public/access-om2/input_236a3011/common_1deg_jra55`.
 
 **Include in this folder the patch file**, which can be found in:
 `/short/public/access-om2/input_rc/common_1deg_jra55/JRA55_MOM1_patch.nc`
