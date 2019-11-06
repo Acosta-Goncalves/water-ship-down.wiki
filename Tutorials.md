@@ -1,4 +1,4 @@
-# Changing the bathymetry: adding sea grids
+# How to change the bathymetry: adding sea grid-cells
 
 ## 1. Changing MOM's topography .nc file
 To change the bathymetry on the ACCESS-OM2 model, you'll need to change the `topog.nc` input file, which contains the topography (or bathymetry in this case) of the model.
