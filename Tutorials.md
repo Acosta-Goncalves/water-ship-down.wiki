@@ -14,10 +14,8 @@ The .nc file contains the `geolon_t` & `geolat_t` coordinates that can be copied
 ds_ocean_grid = xr.open_mfdataset('ocean_grid.nc')
 ds_topog = xr.open_dataset('topog.nc')
 
-ds_topog = ds_topog.assign_coords({'geolat_t':ds_ocean_grid.coords['geolat_t'].rename({'yt_ocean':'ny', 'xt_ocean':'nx'})})
-ds_topog = ds_topog.assign_coords({'geolon_t':ds_ocean_grid.coords['geolon_t'].rename({'yt_ocean':'ny', 'xt_ocean':'nx'})})
-ds_topog.coords['geolat_t'].values = ds_ocean_grid.coords['geolat_t'].values
-ds_topog.coords['geolon_t'].values = ds_ocean_grid.coords['geolon_t'].values
+ds_topog = ds_topog.assign_coords({'xt_ocean':ds_ocean_grid.coords['xt_ocean']})
+ds_topog = ds_topog.assign_coords({'yt_ocean':ds_ocean_grid.coords['yt_ocean']})
 ```
 It's worth looking at the OM2 model description paper by [Kiss et al. 2019](https://doi.org/10.5194/gmd-2019-106) for details on the grid (tripolar over 65°N, increased resolution to 1/3° within 10 degrees of the Equator, and 1° Mercator elsewhere).
 
