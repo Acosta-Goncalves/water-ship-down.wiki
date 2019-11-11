@@ -9,7 +9,7 @@ Similar folders exist for the _0.25 & 0.1 resolutions_ within the `input_236a301
 
 The `topog.nc` file does not contain any **lon-lat coordinates**, only depth data on a 360x300 grid. If you need lon-lat coordinates to know where to change the topography, they can be "imported" from any `ocean_grid.nc` output file. For example, it can be found at:
 `/g/data/hh5/tmp/cosima/access-om2/1deg_jra55_ryf9091_kds50_july_bkd/output001/ocean`.
-The .nc file contains the `geolon_t` & `geolat_t` coordinates that can be copied into the `topog.nc` file for accurate topographic changes. For example, using xArrays on python you could code something like:
+The .nc file contains the `xt_ocean` (lon) & `yt_ocean` (lat) coordinates that can be copied into the `topog.nc` file for accurate topographic changes. For example, using xArrays on python you could code something like:
 ```
 ds_ocean_grid = xr.open_mfdataset('ocean_grid.nc')
 ds_topog = xr.open_dataset('topog.nc')
