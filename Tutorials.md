@@ -75,9 +75,7 @@ The script needs to be run as a batch job. Update the .sh file to point to your 
 Then execute it with:
 `./make_remap_weights.sh`
 
-The script produces the JRA55_MOM1_conserve.nc and JRA55_MOM1_patch.nc remapping weights files that must be copied into a /commmon_1deg_jra55 input directory, and then referenced in config.yaml under the common inputs:
-
-Change the _access-om2 input folder_ in your `config.yaml` file to point to your local directory. For example:
+The script produces the `JRA55_MOM1_conserve.nc` & `JRA55_MOM1_patch.nc` remapping weights files that must be copied into a `/commmon_1deg_jra55` input directory, and then referenced in `config.yaml`. For example:
 ```
 # Model configuration
 name: common
