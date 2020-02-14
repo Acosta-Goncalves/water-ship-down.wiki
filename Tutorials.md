@@ -64,17 +64,16 @@ cice_auscom_360x3  000000000040C729  Unknown               Unknown  Un
 ```
 This error signals that the `namcoupler` configuration file has the **incorrect remapping weight file**, masking the new sea. You'll need to include a new `patch.nc` file that has already unmasked all land.
 
-OASIS uses the remapping weight files `rmp_jra55_cice_conserve.nc` & `rmp_jra55_cice_smooth.nc` as specified for each field in the ATMOSPHERE --->>> ICE section of `namcouple`. You'll need to re-create them with the script `make_remap_weights.sh`, which can be found in the `access-om2/tools` directory. (If you cannot find this folder, you'll need to download the access-om2 code from github via `git clone --recursive https://github.com/COSIMA/access-om2.git`)
+OASIS uses the remapping weight files `rmp_jra55_cice_conserve.nc` & `rmp_jra55_cice_smooth.nc` as specified for each field in the ATMOSPHERE --->>> ICE section of `namcouple`. You'll need to re-create them with the script `make_remap_weights.sh`, which can be found in the `access-om2/tools` directory. (If you cannot find this folder, you'll need to download the access-om2 source code from github via `git clone --recursive https://github.com/COSIMA/access-om2.git`)
 
-The script needs to be run from a path where ./mom_1deg folder contains the ocean_mask.nc and ocean_hgrid.nc input files from MOM. You'll also need access to the JRA55 data directories, and the yatm_1deg directory. To execute it, copy to this path the make_remap_weights.sh, since the script needs to be run as a batch job. Update the .sh file to point to your local folders, for example: 
+The script needs to be run from a path where `./mom_1deg` folder contains MOM's input files `ocean_hgrid.nc` & `ocean_mask.nc` (with the new mask). You'll also need access to the `JRA55-do` data directories, and the `yatm_1deg` directory (which you came copy from into this same path). 
 
-../access-om2/tools/make_remap_weights.py ./ /g/data/ua8/JRA55-do/RYF/v1-3/ ./yatm_1deg/ --atm JRA55 --ocean MOM1 --npes 16
+The script needs to be run as a batch job. Update the .sh file to point to your local folders, for example: 
 
-To run it, first load the necessary modules with:
-module use /g/data/hh5/public/modules
-module load conda
+`../access-om2/tools/make_remap_weights.py ./ /g/data/ua8/JRA55-do/RYF/v1-3/ ./yatm_1deg/ --atm JRA55 --ocean MOM1 --npes 16`
+
 Then execute it with:
-./make_remap_weights.sh
+`./make_remap_weights.sh`
 
 The script produces the JRA55_MOM1_conserve.nc and JRA55_MOM1_patch.nc remapping weights files that must be copied into a /commmon_1deg_jra55 input directory, and then referenced in config.yaml under the common inputs:
 
