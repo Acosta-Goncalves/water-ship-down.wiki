@@ -66,7 +66,7 @@ This error signals that the `namcoupler` configuration file has the **incorrect 
 
 OASIS uses the remapping weight files `rmp_jra55_cice_conserve.nc` & `rmp_jra55_cice_smooth.nc` as specified for each field in the ATMOSPHERE --->>> ICE section of `namcouple`. You'll need to re-create them with the script `make_remap_weights.sh`, which can be found in the `access-om2/tools` directory. (If you cannot find this folder, you'll need to download the access-om2 source code from github via `git clone --recursive https://github.com/COSIMA/access-om2.git`)
 
-The script needs to be run from a path where `./mom_1deg` folder contains MOM's input files `ocean_hgrid.nc` & `ocean_mask.nc` (with the new mask). You'll also need access to the `JRA55-do` data directories, and the `yatm_1deg` directory (which you came copy from into this same path). 
+The script needs to be run from a path where `./mom_1deg` folder contains MOM's input files `ocean_hgrid.nc` & `ocean_mask.nc` (with the new mask). You'll also need access to the `JRA55-do` data directories, and the `yatm_1deg` directory (which you can reference, or copy from `/g/data4/ik11/inputs/access-om2/input_236a3011/yatm_1deg` into this same path). 
 
 The script needs to be run as a batch job. Update the .sh file to point to your local folders, for example: 
 
