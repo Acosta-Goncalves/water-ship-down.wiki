@@ -4,7 +4,7 @@
 To change the bathymetry on the ACCESS-OM2 model, you'll need to change the `topog.nc` input file, which contains the topography (or bathymetry in this case) of the model.
 
 To obtain the original `topog.nc` file, look into the `config.yaml` file of your project. For example,  the _1 degree model_ file can be found at:
-`/short/public/access-om2/input_236a3011/mom_1deg`.
+`/g/data/ik11/inputs/access-om2/input_236a3011/mom_1deg`.
 Similar folders exist for the _0.25 & 0.1 resolutions_ within the `input_236a3011` folder.
 
 The `topog.nc` file does not contain any **lon-lat coordinates**, only depth data on a 360x300 grid. If you need lon-lat coordinates to know where to change the topography, they can be "imported" from any `ocean_grid.nc` output file. For example, it can be found at:
@@ -42,7 +42,7 @@ Then, specify in `config.yaml` the location of the new `cice_1deg`& `mom_1deg` f
 
 `input: /g/data/e14/ag9076/om2/mom_1deg_new`
 
-## 4. Copy the patched OASIS land–sea mask
+## 4. Change OASIS's remappings
 The OASIS coupler is in charge of feeding CICE with the correct atmospheric forcings. To do this, OASIS remaps the atmosphere grid into the corresponding CICE grid, which by default masks out the atmospheric forcings over land. Thus, OASIS will feed the model 0's over every land point, which can result on a **division-by-zero** runtime error:
 ```
 forrtl: error (73): floating divide by zero
@@ -64,10 +64,19 @@ cice_auscom_360x3  000000000040C729  Unknown               Unknown  Un
 ```
 This error signals that the `namcoupler` configuration file has the **incorrect remapping weight file**, masking the new sea. You'll need to include a new `patch.nc` file that has already unmasked all land.
 
-Make a copy in your working directory of the `common_1deg_jra55` folder, which you can find in the same path as the MOM's & CICE's input folders. For example, in: `/short/public/access-om2/input_236a3011/common_1deg_jra55`.
+OASIS uses the remapping weight files (rmp_jra55_cice_conserve.nc & rmp_jra55_cice_smooth.nc) specified for each field in the ATMOSPHERE --->>> ICE section of namcouple. You'll need to re-create them with the script make_remap_weights.py, which can be found in the access-om2/tools/ directory. (If you cannot find this folder, you'll need to download the access-om2 code from github via git clone --recursive https://github.com/COSIMA/access-om2.git)
 
-**Include in this folder the patch file**, which can be found in:
-`/short/public/aph502/JRA55_MOM1_patch.nc`
+The script needs to be run from a path where ./mom_1deg folder contains the ocean_mask.nc and ocean_hgrid.nc input files from MOM. You'll also need access to the JRA55 data directories, and the yatm_1deg directory. To execute it, copy to this path the make_remap_weights.sh, since the script needs to be run as a batch job. Update the .sh file to point to your local folders, for example: 
+
+../access-om2/tools/make_remap_weights.py ./ /g/data/ua8/JRA55-do/RYF/v1-3/ ./yatm_1deg/ --atm JRA55 --ocean MOM1 --npes 16
+
+To run it, first load the necessary modules with:
+module use /g/data/hh5/public/modules
+module load conda
+Then execute it with:
+./make_remap_weights.sh
+
+The script produces the JRA55_MOM1_conserve.nc and JRA55_MOM1_patch.nc remapping weights files that must be copied into a /commmon_1deg_jra55 input directory, and then referenced in config.yaml under the common inputs:
 
 Change the _access-om2 input folder_ in your `config.yaml` file to point to your local directory. For example:
 ```
