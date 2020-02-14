@@ -82,9 +82,9 @@ name: common
 model: access-om2
 input: /g/data/e14/ag9076/om2/common_1deg_jra55
 ```
-In the `namcoupler` file of your control directory, replace every occurrence of the **smooth** file (`rmp_jra55_cice_smooth.nc`) for the **patched** file (`JRA55_MOM1_patch.nc`). For example:
+In the `namcoupler` file of your control directory, replace every occurrence of the **smooth** file (`rmp_jra55_cice_smooth.nc`) for the **patched** file (`JRA55_MOM1_patch.nc`), and the same for the `_conserve.nc` file references. For example:
 `../INPUT/rmp_jra55_cice_smooth.nc dst` to `../INPUT/JRA55_MOM1_patch.nc dst`. 
-(There should be 5 replacements in total).
+(There should be 9 replacements in total).
 
 ## 5. The End
 The configuration should now be ready to run without a hitch. Run a `payu setup` to check that all input folders' paths are correct, and follow it with a `payu sweep` to prepare the run. Fingers crossed!
