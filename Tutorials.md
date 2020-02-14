@@ -64,7 +64,7 @@ cice_auscom_360x3  000000000040C729  Unknown               Unknown  Un
 ```
 This error signals that the `namcoupler` configuration file has the **incorrect remapping weight file**, masking the new sea. You'll need to include a new `patch.nc` file that has already unmasked all land.
 
-OASIS uses the remapping weight files (rmp_jra55_cice_conserve.nc & rmp_jra55_cice_smooth.nc) specified for each field in the ATMOSPHERE --->>> ICE section of namcouple. You'll need to re-create them with the script make_remap_weights.py, which can be found in the access-om2/tools/ directory. (If you cannot find this folder, you'll need to download the access-om2 code from github via git clone --recursive https://github.com/COSIMA/access-om2.git)
+OASIS uses the remapping weight files `rmp_jra55_cice_conserve.nc` & `rmp_jra55_cice_smooth.nc` as specified for each field in the ATMOSPHERE --->>> ICE section of `namcouple`. You'll need to re-create them with the script `make_remap_weights.sh`, which can be found in the `access-om2/tools` directory. (If you cannot find this folder, you'll need to download the access-om2 code from github via `git clone --recursive https://github.com/COSIMA/access-om2.git`)
 
 The script needs to be run from a path where ./mom_1deg folder contains the ocean_mask.nc and ocean_hgrid.nc input files from MOM. You'll also need access to the JRA55 data directories, and the yatm_1deg directory. To execute it, copy to this path the make_remap_weights.sh, since the script needs to be run as a batch job. Update the .sh file to point to your local folders, for example: 
 
