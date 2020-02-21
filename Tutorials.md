@@ -35,7 +35,7 @@ Note that the above  are the **new mask files** that will be replacing the old v
 `./topog2mask.py input-new-topography-file output-new-cice-mask-file output-new-mom-mask-file`)
 
 ## 3. Place the new .nc files in a local directory
-Make a copy in your working directory of the `cice_1deg` & `mom_1deg` input folders specified in your `config.yaml` file. For example, they can be located in `/short/public/access-om2/input_236a3011/`.
+Make a copy in your working directory of the `cice_1deg` & `mom_1deg` input folders specified in your `config.yaml` file. For example, they can be located in `/g/data/ik11/inputs/access-om2/input_236a3011`.
 Replace the 3 original .nc files (`topog.nc`, `ocean_mask.nc` for MOM, and `kmt.nc` for CICE) with your new versions.
 
 Then, specify in `config.yaml` the location of the new `cice_1deg`& `mom_1deg` folders. For example:
