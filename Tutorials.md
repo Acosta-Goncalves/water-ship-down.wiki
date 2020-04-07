@@ -75,9 +75,9 @@ For 1 degree resolution, the script can be run as a batch job. Update the .sh fi
 Then execute it with:
 `./make_remap_weights.sh`
 
-For resolutions higher than 1 degree, instead of running the script as a batch job it'll need to be sent to the queue (it uses many more resources & memory). This can be done with:
+For resolutions higher than 1 degree, instead of running the script as a batch job it'll need to be sent to the queue (it uses many more resources & memory). This can be done simply with:
 
-`qsub -l ncpus=240,walltime=4:00:00,mem=15GB,wd -q express make_remap_weights.sh`
+`qsub make_remap_weights.sh`
 
 The script produces the `JRA55_MOM1_conserve.nc` & `JRA55_MOM1_patch.nc` remapping weights files that must be copied into a `/commmon_1deg_jra55` input directory, and then referenced in `config.yaml`. For example:
 ```
