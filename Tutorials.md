@@ -68,12 +68,15 @@ OASIS uses the remapping weight files `rmp_jra55_cice_conserve.nc` & `rmp_jra55_
 
 The script needs to be run from a path where `./mom_1deg` folder contains MOM's input files `ocean_hgrid.nc` & `ocean_mask.nc` (with the new mask). You'll also need access to the `JRA55-do` data directories, and the `yatm_1deg` directory (which you can reference, or copy from `/g/data4/ik11/inputs/access-om2/input_236a3011/yatm_1deg` into this same path). 
 
-The script needs to be run as a batch job. Update the .sh file to point to your local folders, for example: 
+For 1 degree resolution, the script can be run as a batch job. Update the .sh file to point to your local folders, for example: 
 
 `../access-om2/tools/make_remap_weights.py ./ /g/data/ua8/JRA55-do/RYF/v1-3/ ./yatm_1deg/ --atm JRA55 --ocean MOM1 --npes 16`
 
 Then execute it with:
 `./make_remap_weights.sh`
+
+For resolutions higher than 1 degree, instead of running the script as a batch job it'll need to be sent to the queue (it uses many more resources & memory). This can be done with:
+`qsub -l ncpus=240,walltime=4:00:00,mem=15GB,wd -q express make_remap_weights.sh`
 
 The script produces the `JRA55_MOM1_conserve.nc` & `JRA55_MOM1_patch.nc` remapping weights files that must be copied into a `/commmon_1deg_jra55` input directory, and then referenced in `config.yaml`. For example:
 ```
