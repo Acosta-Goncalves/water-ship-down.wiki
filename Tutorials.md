@@ -96,4 +96,5 @@ The configuration should now be ready to run without a hitch. Run a `payu setup`
 If the model runs unstable & crashes within 5 minutes (temperature, salinity, or velocities out of range, for example), some additional tweaking of the model configuration will be required:
 
 `/ocean/input.nml` — the `min_thickness` of the `ocean_topog_nml` must be changed from 1.0e-3 to 1.0
+
 `/ice/cice_in.nml` — `ntdt` in `setup_nml` must be changed from 5 to 1
