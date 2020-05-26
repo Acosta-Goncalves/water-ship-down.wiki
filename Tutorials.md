@@ -92,3 +92,8 @@ In the `namcoupler` file of your control directory, replace every occurrence of 
 
 ## 5. The End
 The configuration should now be ready to run without a hitch. Run a `payu setup` to check that all input folders' paths are correct, and follow it with a `payu sweep` to prepare the run. Fingers crossed!
+
+If the model runs unstable & crashes within 5 minutes (temperature, salinity, or velocities out of range, for example), some additional tweaking of the model configuration will be required:
+
+`/ocean/input.nml` — the `min_thickness` of the `ocean_topog_nml` must be changed from 1.0e-3 to 1.0
+`/ice/cice_in.nml` — `ntdt` in `setup_nml` must be changed from 5 to 1
