@@ -97,4 +97,4 @@ If the model runs unstable & crashes within 5 minutes (temperature, salinity, or
 
 `/ocean/input.nml` — the `min_thickness` of the `ocean_topog_nml` must be changed from 1.0e-3 to 1.0
 
-`/ice/cice_in.nml` — `ntdt` in `setup_nml` must be changed from 5 to 1
+`/ice/cice_in.nml` — `ndtd` in `setup_nml` must be changed from 5 to 1
